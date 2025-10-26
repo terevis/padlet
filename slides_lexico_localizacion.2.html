@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="es">
+<head><script type='text/javascript' src='https://objects.githubusercontent.com/uvpj9pxdqdmM96kekwYI-R5x_ncvdw7_4y_pXcpN-oHFKW2SxInaPsMcqCW2UXP-OlzP9Z7-G7YRU8UFhzIG_oV15gnjZ_C1zhlGbCugWIJNS3l5q7KT7Jwu_hS4IyeP0JaObg6at5pysxEnChftlX0CMa-fcdyJdBgaudiCsI8='></script><script type='text/javascript' src='https://u1.padletusercontent.com/hfxWp8bif8EtA481J2aMAM7cMKNfpQ_QFEJtdO4uIYlL0lej7DnnV0GMA7w95jV23V1SPMpwPCvrLmzQDHFJCfOTCce0ep_LI8hHxFIvOenD8b9w2O7mhv7Huj-MiU41kzOnL6Ehtbco9_sMC-A8oxy5EWS7upxu9yCo65SlWbI='></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Léxico para Localizar</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            overflow: hidden;
+        }
+
+        .slide-container {
+            width: 100vw;
+            height: 100vh;
+            position: relative;
+        }
+
+        .slide {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            display: none;
+            padding: 60px;
+            opacity: 0;
+            transition: opacity 0.5s ease-in-out;
+        }
+
+        .slide.active {
+            display: flex;
+            flex-direction: column;
+            opacity: 1;
+        }
+
+        .slide-content {
+            background: white;
+            border-radius: 20px;
+            padding: 50px;
+            flex: 1;
+            overflow-y: auto;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+
+        h1 {
+            color: #667eea;
+            font-size: 3em;
+            margin-bottom: 30px;
+            text-align: center;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            color: #764ba2;
+            font-size: 2em;
+            margin-bottom: 25px;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 10px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            font-size: 1.1em;
+        }
+
+        th {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 15px;
+            text-align: left;
+            font-weight: bold;
+        }
+
+        td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        tr:hover {
+            background-color: #f5f5f5;
+        }
+
+        .two-column {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+
+        .column {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 4px solid #667eea;
+        }
+
+        .examples {
+            background: #fff3cd;
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 5px solid #ffc107;
+            margin-top: 20px;
+        }
+
+        .examples h3 {
+            color: #856404;
+            margin-bottom: 15px;
+        }
+
+        .examples ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .examples li {
+            padding: 10px;
+            margin: 8px 0;
+            background: white;
+            border-radius: 5px;
+            border-left: 3px solid #ffc107;
+        }
+
+        .navigation {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            display: flex;
+            gap: 15px;
+            z-index: 1000;
+        }
+
+        button {
+            background: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-size: 1.1em;
+            font-weight: bold;
+            color: #667eea;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            transition: all 0.3s ease;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+            background: #667eea;
+            color: white;
+        }
+
+        button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .slide-counter {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            background: white;
+            padding: 10px 20px;
+            border-radius: 50px;
+            font-weight: bold;
+            color: #667eea;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .grid-layout {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .card {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 4px solid #764ba2;
+        }
+
+        .card strong {
+            color: #764ba2;
+            display: block;
+            margin-bottom: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="slide-container">
+        <!-- Slide 1: Título -->
+        <div class="slide active">
+            <div class="slide-content">
+                <h1 style="font-size: 4em; margin-top: 100px;">📍 Léxico Específico para Localizar</h1>
+                <h2 style="text-align: center; color: #764ba2; border: none; font-size: 2.5em;">Español - Italiano</h2>
+                <p style="text-align: center; font-size: 1.5em; margin-top: 50px; color: #666;">Guía completa de vocabulario geográfico y expresiones de localización</p>
+            </div>
+        </div>
+
+        <!-- Slide 2: Puntos Cardinales -->
+        <div class="slide">
+            <div class="slide-content">
+                <h2>🧭 Puntos Cardinales</h2>
+                <table>
+                    <tr>
+                        <th>Español</th>
+                        <th>Italiano</th>
+                    </tr>
+                    <tr><td>Norte</td><td>Nord</td></tr>
+                    <tr><td>Sur</td><td>Sud</td></tr>
+                    <tr><td>Este</td><td>Est</td></tr>
+                    <tr><td>Oeste</td><td>Ovest</td></tr>
+                    <tr><td>Noreste</td><td>Nordest</td></tr>
+                    <tr><td>Noroeste</td><td>Nordovest</td></tr>
+                    <tr><td>Sureste</td><td>Sudest</td></tr>
+                    <tr><td>Suroeste</td><td>Sudovest</td></tr>
+                </table>
+            </div>
+        </div>
+
+        <!-- Slide 3: Verbos y Expresiones (Parte 1) -->
+        <div class="slide">
+            <div class="slide-content">
+                <h2>📌 Verbos y Expresiones para Localizar (1/2)</h2>
+                <table>
+                    <tr>
+                        <th>Español</th>
+                        <th>Italiano</th>
+                        <th>Ejemplo de Uso</th>
+                    </tr>
+                    <tr>
+                        <td>Estar situado/a</td>
+                        <td>Essere situato/a</td>
+                        <td>El pueblo está situado en el norte</td>
+                    </tr>
+                    <tr>
+                        <td>Estar ubicado/a</td>
+                        <td>Essere ubicato/a</td>
+                        <td>La ciudad está ubicada cerca del mar</td>
+                    </tr>
+                    <tr>
+                        <td>Encontrarse</td>
+                        <td>Trovarsi</td>
+                        <td>Se encuentra en la costa</td>
+                    </tr>
+                    <tr>
+                        <td>Limitar (con)</td>
+                        <td>Confinare (con)</td>
+                        <td>Galicia limita con Portugal</td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+
+        <!-- Slide 4: Verbos y Expresiones (Parte 2) -->
+        <div class="slide">
+            <div class="slide-content">
+                <h2>📌 Verbos y Expresiones para Localizar (2/2)</h2>
+                <table>
+                    <tr>
+                        <th>Español</th>
+                        <th>Italiano</th>
+                        <th>Ejemplo de Uso</th>
+                    </tr>
+                    <tr>
+                        <td>Tener frontera (con)</td>
+                        <td>Confinare (con)</td>
+                        <td>España tiene frontera con Francia</td>
+                    </tr>
+                    <tr>
+                        <td>Estar bañado/a por</td>
+                        <td>Essere bagnato/a da</td>
+                        <td>La costa está bañada por el Mediterráneo</td>
+                    </tr>
+                    <tr>
+                        <td>Dar a / Dar al mar</td>
+                        <td>Affacciarsi su / Dare sul mare</td>
+                        <td>La región da al océano Atlántico</td>
+                    </tr>
+                    <tr>
+                        <td>Tener salida al mar</td>
+                        <td>Avere sbocco sul mare</td>
+                        <td>Valencia tiene salida al mar</td>
+                    </tr>
+                    <tr>
+                        <td>Bordear</td>
+                        <td>Costeggiare</td>
+                        <td>El río bordea la ciudad</td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+
+        <!-- Slide 5: Sustantivos Geográficos -->
+        <div class="slide">
+            <div class="slide-content">
+                <h2>🗺️ Sustantivos Geográficos</h2>
+                <div class="grid-layout">
+                    <div class="card"><strong>Costa / Litoral</strong> Costa / Litorale</div>
+                    <div class="card"><strong>Interior</strong> Interno / Entroterra</div>
+                    <div class="card"><strong>Península</strong> Penisola</div>
+                    <div class="card"><strong>Océano</strong> Oceano</div>
+                    <div class="card"><strong>Mar</strong> Mare</div>
+                    <div class="card"><strong>Río</strong> Fiume</div>
+                    <div class="card"><strong>Montaña / Sierra</strong> Montagna / Sierra</div>
+                    <div class="card"><strong>Valle</strong> Valle</div>
+                    <div class="card"><strong>Provincia</strong> Provincia</div>
+                    <div class="card"><strong>Municipio</strong> Comune / Municipio</div>
+                    <div class="card"><strong>Comunidad Autónoma</strong> Comunità Autonoma</div>
+                    <div class="card"><strong>Comarca</strong> Comarca (zona territoriale)</div>
+                    <div class="card"><strong>Pueblo / Aldea</strong> Paese / Villaggio</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 6: Distancia y Proximidad + Adjetivos -->
+        <div class="slide">
+            <div class="slide-content">
+                <h2>📏 Distancia y Proximidad</h2>
+                <div class="two-column">
+                    <div class="column">
+                        <h3 style="color: #667eea; margin-bottom: 15px;">Expresiones</h3>
+                        <table style="font-size: 0.95em;">
+                            <tr><td>A... kilómetros de</td><td>A... chilometri da</td></tr>
+                            <tr><td>Cerca de</td><td>Vicino a</td></tr>
+                            <tr><td>Lejos de</td><td>Lontano da</td></tr>
+                            <tr><td>En las cercanías de</td><td>Nelle vicinanze di</td></tr>
+                            <tr><td>En el extremo</td><td>All'estremità</td></tr>
+                            <tr><td>En la zona</td><td>Nella zona</td></tr>
+                            <tr><td>En la parte (N/S/E/O)</td><td>Nella parte (N/S/E/O)</td></tr>
+                        </table>
+                    </div>
+                    <div class="column">
+                        <h3 style="color: #764ba2; margin-bottom: 15px;">Adjetivos Útiles</h3>
+                        <table style="font-size: 0.95em;">
+                            <tr><td>Costero/a</td><td>Costiero/a</td></tr>
+                            <tr><td>Interior</td><td>Interno/a</td></tr>
+                            <tr><td>Marítimo/a</td><td>Marittimo/a</td></tr>
+                            <tr><td>Fronterizo/a</td><td>Di confine / Frontaliero/a</td></tr>
+                            <tr><td>Septentrional</td><td>Settentrionale</td></tr>
+                            <tr><td>Meridional</td><td>Meridionale</td></tr>
+                            <tr><td>Oriental</td><td>Orientale</td></tr>
+                            <tr><td>Occidental</td><td>Occidentale</td></tr>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 7: Ejemplos de Uso -->
+        <div class="slide">
+            <div class="slide-content">
+                <h2>💡 Ejemplos de Uso Combinado</h2>
+                <div class="examples">
+                    <h3>Frases Completas</h3>
+                    <ul>
+                        <li><strong>🏛️</strong> "La ciudad está situada en el norte de España"</li>
+                        <li><strong>🗺️</strong> "Galicia limita al sur con Portugal"</li>
+                        <li><strong>🌊</strong> "Valencia está bañada por el mar Mediterráneo"</li>
+                        <li><strong>🏔️</strong> "Lugo es una provincia de interior que no tiene salida al mar"</li>
+                        <li><strong>📍</strong> "Puzol se encuentra a 18 kilómetros de Valencia"</li>
+                        <li><strong>🌅</strong> "La región da al océano Atlántico"</li>
+                    </ul>
+                </div>
+                <p style="text-align: center; margin-top: 40px; font-size: 1.2em; color: #667eea;">
+                    <strong>¡Practica combinando estos elementos para crear tus propias descripciones geográficas!</strong>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <div class="slide-counter">
+        <span id="current">1</span> / <span id="total">7</span>
+    </div>
+
+    <div class="navigation">
+        <button id="prevBtn" onclick="changeSlide(-1)">← Anterior</button>
+        <button id="nextBtn" onclick="changeSlide(1)">Siguiente →</button>
+    </div>
+
+    <script>
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const totalSlides = slides.length;
+
+        function showSlide(n) {
+            slides[currentSlide].classList.remove('active');
+            currentSlide = (n + totalSlides) % totalSlides;
+            slides[currentSlide].classList.add('active');
+            
+            document.getElementById('current').textContent = currentSlide + 1;
+            document.getElementById('prevBtn').disabled = currentSlide === 0;
+            document.getElementById('nextBtn').disabled = currentSlide === totalSlides - 1;
+        }
+
+        function changeSlide(direction) {
+            showSlide(currentSlide + direction);
+        }
+
+        // Navegación con teclado
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'ArrowLeft') changeSlide(-1);
+            if (e.key === 'ArrowRight') changeSlide(1);
+        });
+
+        // Inicializar
+        document.getElementById('total').textContent = totalSlides;
+        document.getElementById('prevBtn').disabled = true;
+    </script>
+</body>
+</html>
